@@ -1,12 +1,49 @@
+import { useState } from "react";
+
 import UserSidebar from './components/UserSidebar.jsx';
 import NewProject from "./components/NewProject.jsx";
 import NoProjectsSelected from './components/NoProjectsSelected.jsx';
 
 function App() {
+  const [ projectState, setProjectState ] = useState({
+    selectedProjectID: null,
+    Projects: []
+  })
+
+  function handleAddProject() {
+    setProjectState(prevState => {
+      return {
+        ...prevState,
+        selectedProjectID: undefined
+      }
+    })
+  }
+
+  function handleProjectAddition(projectValue) {
+    const newValue = {
+      ...projectValue,
+      Id: projectState.Projects.length +1
+    }
+
+      setProjectState(prevState => {
+        return {
+          ...prevState,
+          Projects: [...prevState.Projects, newValue]
+        }
+      })    
+  }
+
+  let content
+  if(projectState.selectedProjectID === null) {
+    content = <NoProjectsSelected onProjectSelect = {handleAddProject} />
+  }else if(projectState.selectedProjectID === undefined) {
+    content = <NewProject onAdd={handleProjectAddition} />
+  }
+
   return (
     <main className="flex gap-8 h-screen my-8">
-      <UserSidebar />
-      <NoProjectsSelected />
+      <UserSidebar onProjectSelect = {handleAddProject}/>
+      {content}
     </main>
   );
 }
