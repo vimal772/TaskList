@@ -1,16 +1,32 @@
 import { useRef } from "react";
 
 import Input from './Input.jsx';
+import Dialog from './Dialog.jsx';
 
 export default function NewProject({ onAdd }) {
     const title = useRef()
     const description = useRef()
     const dueDate = useRef()
+    const dialogRef = useRef()
+
+    function handlePopup() {
+        dialogRef.current.open()
+    }
 
     function handleClick() {
         const titleValue = title.current.value
         const descriptionValue = description.current.value
         const dueDateValue = dueDate.current.value
+
+        if (
+            titleValue.trim() === '' ||
+            descriptionValue.trim() === '' ||
+            dueDateValue.trim() === ''
+        ) {
+            //Open a dialog
+            console.log('inside');            
+            <Dialog ref={dialogRef} onClose={handlePopup}/>
+        }
 
         onAdd({
             title: titleValue,
@@ -28,9 +44,9 @@ export default function NewProject({ onAdd }) {
                 SAVE</button></li>
         </menu>
         <div>
-            <Input ref={title} title="Title" />
+            <Input type="text" ref={title} title="Title" />
             <Input ref={description} title="Description" isTextArea />
-            <Input ref={dueDate} title="Due Date" />
+            <Input type="date" ref={dueDate} title="Due Date" />
         </div>
     </div>
 }

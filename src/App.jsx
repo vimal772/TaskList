@@ -28,6 +28,7 @@ function App() {
       setProjectState(prevState => {
         return {
           ...prevState,
+          selectedProjectID: undefined,
           Projects: [...prevState.Projects, newValue]
         }
       })    
@@ -42,7 +43,7 @@ function App() {
 
   return (
     <main className="flex gap-8 h-screen my-8">
-      <UserSidebar onProjectSelect = {handleAddProject}/>
+      <UserSidebar onProjectSelect = {handleAddProject} Projects={projectState.Projects}/>
       {content}
     </main>
   );
