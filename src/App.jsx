@@ -37,7 +37,7 @@ function App() {
   let content
   if(projectState.selectedProjectID === null) {
     content = <NoProjectsSelected onProjectSelect = {handleAddProject} />
-  }else if(projectState.selectedProjectID === undefined) {
+  }else if(projectState.selectedProjectID === undefined) {    
     content = <NewProject onAdd={handleProjectAddition} />
   }
 

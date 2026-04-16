@@ -1,6 +1,7 @@
 import { useRef, useImperativeHandle } from "react";
+import { createPortal } from 'react-dom';
 
-export default function Dialog({ref, onClose}) {
+export default function Dialog({children, ref, buttonCaption}) {
     const dialog = useRef()
 
     useImperativeHandle(ref, () => {
@@ -10,8 +11,10 @@ export default function Dialog({ref, onClose}) {
             }
         }
     })
-    return <dialog open ref={dialog} onCancel={onClose}>
-        <p><strong>Error:</strong> Input cannot be empty!</p>
-        <button onClick={onClose}>X Close</button>
-    </dialog>
+    return createPortal(<dialog ref={dialog}>
+        {children}
+        <form method="dialog">
+            <button>{buttonCaption}</button>
+        </form>
+    </dialog>, document.querySelector('#modal-root'))
 }
