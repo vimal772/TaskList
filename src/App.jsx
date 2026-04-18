@@ -19,6 +19,15 @@ function App() {
     })
   }
 
+  function handleCancelProject() {
+    setProjectState(prevState => {
+      return {
+        ...prevState,
+        selectedProjectID: null
+      }
+    })
+  }
+
   function handleProjectAddition(projectValue) {
     const newValue = {
       ...projectValue,
@@ -28,7 +37,7 @@ function App() {
       setProjectState(prevState => {
         return {
           ...prevState,
-          selectedProjectID: undefined,
+          selectedProjectID: null,
           Projects: [...prevState.Projects, newValue]
         }
       })    
@@ -38,7 +47,7 @@ function App() {
   if(projectState.selectedProjectID === null) {
     content = <NoProjectsSelected onProjectSelect = {handleAddProject} />
   }else if(projectState.selectedProjectID === undefined) {    
-    content = <NewProject onAdd={handleProjectAddition} />
+    content = <NewProject onAdd={handleProjectAddition} onCancel={handleCancelProject}/>
   }
 
   return (
