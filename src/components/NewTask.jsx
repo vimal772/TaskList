@@ -4,8 +4,9 @@ export default function NewTask({onAdd}) {
     const [ enteredText, setEnteredText ] = useState('')
 
     function handleClick() {
+        if(enteredText.trim() === '') return;
+
         onAdd(enteredText)
-        
         setEnteredText('')
     }
 

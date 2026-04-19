@@ -24,7 +24,7 @@ function App() {
     setProjectState(prevState => {
       const newTask = {
         name: text,
-        ID: prevState.selectedProjectID * 0.1,
+        ID: prevState.selectedProjectID +'-'+ prevState.Tasks.length,
         projectID: prevState.selectedProjectID
       }
       return {
@@ -34,8 +34,15 @@ function App() {
     })
   }
 
-  function hadleDeleteTask() {
-
+  function hadleDeleteTask(inputID) {
+    setProjectState(prevState => {
+      return {
+        ...prevState,
+        Tasks: prevState.Tasks.filter(
+          (Task) => Task.ID !== inputID
+        )
+      }
+    })
   }
 
 
