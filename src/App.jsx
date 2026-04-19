@@ -8,7 +8,8 @@ import SelectedProject from './components/SelectedProject.jsx';
 function App() {
   const [projectState, setProjectState] = useState({
     selectedProjectID: null,
-    Projects: []
+    Projects: [],
+    Tasks: []
   })
   function handleSelectedProject(id) {
     setProjectState(prevState => {
@@ -19,12 +20,42 @@ function App() {
     })
   }
 
+  function handleAddTask(text) {
+    setProjectState(prevState => {
+      const newTask = {
+        name: text,
+        ID: prevState.selectedProjectID * 0.1,
+        projectID: prevState.selectedProjectID
+      }
+      return {
+        ...prevState,
+        Tasks: [...prevState.Tasks, newTask]
+      }
+    })
+  }
+
+  function hadleDeleteTask() {
+
+  }
+
 
   function handleAddProject() {
     setProjectState(prevState => {
       return {
         ...prevState,
         selectedProjectID: undefined
+      }
+    })
+  }
+
+  function handleDeleteProject() {
+    setProjectState(prevState => {
+      return {
+        ...prevState,
+        selectedProjectID: null,
+        Projects: prevState.Projects.filter(
+          (project) => project.Id !== prevState.selectedProjectID
+        )
       }
     })
   }
@@ -53,7 +84,13 @@ function App() {
     })
   }
   let selectedProject = projectState.Projects.find((project) => project.Id === projectState.selectedProjectID)
-  let content = <SelectedProject project={selectedProject}/>
+  let content = <SelectedProject
+    project={selectedProject}
+    onDelete={handleDeleteProject}
+    Tasks={projectState.Tasks}
+    onDeleteTask={hadleDeleteTask}
+    onAddTask={handleAddTask}
+  />
   if (projectState.selectedProjectID === null) {
     content = <NoProjectsSelected onProjectSelect={handleAddProject} />
   } else if (projectState.selectedProjectID === undefined) {
